@@ -151,7 +151,7 @@
 							<li><a href="https://lib.ch.ac.kr/" target="_blank" title="새창열림_도서관">도서관</a></li>
 							<li><a href="https://edu.ch.ac.kr/" target="_blank" title="새창열림_평생교육원">평생교육원</a></li>
                             <!--<li><a href="https://chslc.ch.ac.kr" target="_blank" title="새창열림_언어치료센터">언어치료센터</a></li>-->
-                            <li><a href="https://rise.ch.ac.kr/" target="_blank" title="새창열림_RISE 사업단">RISE 사업단</a></li>
+                            <li><a href="https://anchor.ch.ac.kr/" target="_blank" title="새창열림_RISE 사업단">RISE 사업단</a></li>
 						</ul>
                     </dd>
                 </dl>
