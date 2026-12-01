@@ -39,10 +39,15 @@ $guide_menu_rs = $adb->query("SELECT * FROM guide_menu WHERE site_id='global2' A
 					<div class="card-body">
 						<ul class="card-menu">
 							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16612&DEPTH=2">국제교류처 소개</a></li>
-							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16618&DEPTH=2">입학 안내(유학생, 연수생)</a></li>
-							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16620&DEPTH=2">외국인 전담학과</a></li>
-							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16621&DEPTH=2">일반학과</a></li>
+							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16618&DEPTH=2">정규과정 입학</a></li>
+							<li><a href="/guide/view2.php?page=1&menu=1&site_id=global2&TREE_NO=16657&DEPTH=2">연수생입학</a></li>
+							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16620&DEPTH=2">학과안내</a></li>
 							<li><a href="/schedule/list.php?site_id=global2&TREE_NO=16622&DEPTH=2">유학 생활 안내</a></li>
+							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16658&DEPTH=2">교환학생</a></li>
+							<li><a href="/contents/contents_view.php?site_id=global2&TREE_NO=16610&DEPTH=1">복수학위</a></li>
+							<li><a href="/board/board.php?site_id=global2&TREE_NO=16617&DEPTH=2">공지사항</a></li>
+							<li><a href="/board/board.php?site_id=global2&TREE_NO=16668&DEPTH=2">포토갤러리</a></li>
+							<li><a href="/board/board.php?site_id=global2&TREE_NO=16667&DEPTH=2">자료실</a></li>
 						</ul>
 						<div class="card-icon" aria-hidden="true">
 							<img src="../img/intro/icon_intro01.png" alt="" />
