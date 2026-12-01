@@ -1,4 +1,11 @@
 <?php
+// 관리자 로그인/권한 검증 (미인증 시 첨부파일 다운로드 차단)
+if (session_id() == "") session_start();
+if (empty($_SESSION["MEMBER_ID"]) || !in_array($_SESSION["ADMIN_GROUP"], array("T","S","F","E","A"), true)) {
+	header("HTTP/1.1 403 Forbidden");
+	exit("권한이 없습니다.");
+}
+
 // Get방식으로 넘어온 변수를 Decode하는 함수
 function Decode64($sending_data){
 
