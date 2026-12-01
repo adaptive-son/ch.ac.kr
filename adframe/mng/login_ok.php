@@ -9,6 +9,18 @@ switch ( $command ) {
     case "loginAction" :
         // 세션 초기화
         session_unset();
+
+        // [보안] 로그인 5회 실패 시 15분간 잠금 (login_error 테이블 기준, 아이디별)
+        $lock_max = 5;
+        $lock_sec = 900;
+        $lock_id  = $adb->escapeSimple((string)$id);
+        $lock_row = $adb->getRow("SELECT COUNT(*) AS cnt, MAX(RTIME) AS last_time FROM login_error WHERE user_id='".$lock_id."' AND RTIME > ".(time() - $lock_sec), DB_FETCHMODE_ASSOC);
+        if ( is_array($lock_row) && $lock_row['cnt'] >= $lock_max ) {
+            $remain = max(1, ceil(($lock_row['last_time'] + $lock_sec - time()) / 60));
+            alert_back("로그인 5회 실패로 계정이 잠겼습니다. ".$remain."분 후 다시 시도해주세요.");
+            exit;
+        }
+
         $sql = "select member.id, member.name, member.password as pwd,  adm.adm_group, member.user_type from ".TABLE_MEMBER." member 
         INNER JOIN ".TABLE_ADMIN." adm ON adm.id = member.id
         where member.del_yn='N' AND member.id = '".$adb->escapeSimple((string)$id)."'  ";
@@ -25,6 +37,8 @@ switch ( $command ) {
         }
 
         if ( count($row) == "0" || $isValid == false  ) {
+            // 실패 기록 (잠금 판단용). 기록 실패가 로그인 화면을 막지 않도록 오류는 무시
+            @$adb->query("INSERT INTO login_error (user_id,REMOTE_ADDR,RTIME) VALUES ('".$lock_id."','".$adb->escapeSimple($_SERVER['REMOTE_ADDR'])."','".time()."')");
             alert_back("관리자 계정 정보를 다시 확인해주시기 바랍니다.");
         } else {
             //권한이 사이트 관리자일때
