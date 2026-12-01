@@ -316,15 +316,16 @@ class Sub_BBSStart {
 
 			$dataArr=Decode64($data);
 
-            $pagecnt=$dataArr[pagecnt];
+            $pagecnt=(int)$dataArr[pagecnt];
             $letter_no=$dataArr[letter_no];
-            $offset=$dataArr[offset];
+            $offset=max(0,(int)$dataArr[offset]);
 
             if(!$searchstring){ //�˻�
           	  $search=$dataArr[search];
           	  $searchstring=$dataArr[searchstring];
             }
 
+			$search = preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,29}$/', (string)$search) ? $search : 'title'; // [보안] 검색 컬럼명 검증
             if($searchstring) $numresults=DBquery("SELECT idx FROM ".$configBBS[board_id]." WHERE idx > 0 ".$Code_Que." AND $search LIKE '%$searchstring%'"); //�˻�
             else $numresults=DBquery("SELECT idx FROM ".$configBBS[board_id]." WHERE idx > 0 ".$Code_Que." ");
 //print_R("SELECT idx FROM ".$configBBS[board_id]." WHERE idx > 0 ".$Code_Que." ");
@@ -942,15 +943,16 @@ class Sub_BBSStart {
 			if($configBBS[board_listview] == "Y"){
 
 				$dataArr=Decode64($data);
-	            $pagecnt=$dataArr[pagecnt];
+	            $pagecnt=(int)$dataArr[pagecnt];
 	            $letter_no=$dataArr[letter_no];
-	            $offset=$dataArr[offset];
+	            $offset=max(0,(int)$dataArr[offset]);
 
 	            if(!$searchstring){ //�˻�
 	          	  $search=$dataArr[search];
 	          	  $searchstring=$dataArr[searchstring];
 	            }
 
+			$search = preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,29}$/', (string)$search) ? $search : 'title'; // [보안] 검색 컬럼명 검증
 	            if($searchstring) $numresults=DBquery("SELECT idx FROM ".$configBBS[board_id]." WHERE idx > 0 ".$Code_Que." AND $search LIKE '%$searchstring%'"); //�˻�
 	            else $numresults=DBquery("SELECT idx FROM ".$configBBS[board_id]." WHERE idx > 0 ".$Code_Que." ");
 
