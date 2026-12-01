@@ -73,6 +73,8 @@ include($_SERVER["DOCUMENT_ROOT"] . "/adframe/af_common.php");
 
                         <?
                         $password = base64_decode($pass);
+                        $wr_id = (int)$wr_id;
+                        $password_sql = addslashes($password);
                         //echo "<script>alert('진행중인 채용공고가 없습니다.');history.back();</script>";exit;
                         //include "../inc/head_recruit.php";
                         if($j=="" && $agree=="2"){echo "<script>alert('잘못된 접근입니다.');history.back();</script>";}
@@ -89,7 +91,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/adframe/af_common.php");
                             $date = mysql_fetch_array($dateRes);
 
                             if($row > 0){
-                                $sql_chk = "SELECT * FROM recruit_bi1 WHERE parent='$wr_id' AND password='$password'";
+                                $sql_chk = "SELECT * FROM recruit_bi1 WHERE parent='$wr_id' AND password='$password_sql'";
                                 $res_chk = mysql_query($sql_chk);
                                 $row_chk = mysql_fetch_array($res_chk);
                                 if($_SERVER['REMOTE_ADDR']!="112.217.216.250"){

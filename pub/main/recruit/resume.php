@@ -78,6 +78,8 @@ if(!$apply_major) $apply_major="간호학과";
                     <div class="contents" id="contents">
 						<?php
 						$password = base64_decode($pass);
+						$wr_id = (int)$wr_id;
+						$password_sql = addslashes($password);
 
 						// 수정인 경우
 						if ( $j == "u" ) {
@@ -93,7 +95,7 @@ if(!$apply_major) $apply_major="간호학과";
 								$phone = $row[phone];
 								$resume_num = $row[resume_num];
 								// 입력 정보 확인
-								$sql_chk = " select * from recruit1 where parent = '".$row[wr_id]."' and password = '".$password."' ";
+								$sql_chk = " select * from recruit1 where parent = '".$row[wr_id]."' and password = '".$password_sql."' ";
 
 								$rs_chk = mysql_query($sql_chk);
 								if ( mysql_num_rows($rs_chk) == 0 ) {

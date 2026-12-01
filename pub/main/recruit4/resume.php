@@ -216,7 +216,7 @@ if( trim($j) == "" && $agree == "2" ) echo "<script> alert('올바르지 못한 
 						<?php
 						// 수정인 경우
 						if ( $j == "u" ) {							
-							$sql = " select * from employment where wr_id = '".$wr_id."' ";
+							$sql = " select * from employment where wr_id = '".(int)$wr_id."' ";
 							$rs = mysql_query($sql);
 							if ( mysql_num_rows($rs) == 0 ) {
 								echo "<script> alert('회원정보가 올바르지 못합니다.'); history.back(); </script>";

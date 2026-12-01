@@ -13,6 +13,9 @@ function Error( $msg ) {
 }
 
 $j = $_POST["j"];
+	// [보안] SQL/스크립트에 쓰이는 식별값 정규화
+	if (isset($wr_id)) $wr_id = (int)$wr_id;
+	if (isset($pass_check)) $pass_check = rawurlencode((string)$pass_check);
 
 $id = date("Ymd");
 

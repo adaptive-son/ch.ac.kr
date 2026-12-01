@@ -11,7 +11,7 @@ switch ( $command ) {
         session_unset();
         $sql = "select member.id, member.name, member.password as pwd,  adm.adm_group, member.user_type from ".TABLE_MEMBER." member 
         INNER JOIN ".TABLE_ADMIN." adm ON adm.id = member.id
-        where member.del_yn='N' AND member.id = '".$id."'  ";
+        where member.del_yn='N' AND member.id = '".$adb->escapeSimple((string)$id)."'  ";
         $row = $adb->getRow($sql);
 
         $isValid = false;
@@ -24,11 +24,6 @@ switch ( $command ) {
             $isValid = false;
         }
 
-if($_SERVER["REMOTE_ADDR"]=="112.217.216.250"){
-//	echo "test<br>";
-//	chad_hadm / rhdglch0401 crypt('rhdglch0401', PASSWORD_BCRYPT) 1$jAZ1jlafrKo // 1$NhHblA2EH0s
-//	exit;
-}
         if ( count($row) == "0" || $isValid == false  ) {
             alert_back("관리자 계정 정보를 다시 확인해주시기 바랍니다.");
         } else {

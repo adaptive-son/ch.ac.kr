@@ -66,6 +66,8 @@ include($_SERVER["DOCUMENT_ROOT"] . "/adframe/af_common.php");
                 if( trim($j) == "" && $agree == "2" ) echo "<script> alert('올바르지 못한 접근입니다.'); history.back(); </script>";
 
                 $password = base64_decode($pass);
+                $wr_id = (int)$wr_id;
+                $password_sql = addslashes($password);
 
                 // 수정인 경우
                 if ( $j == "u" ) {
@@ -81,7 +83,7 @@ include($_SERVER["DOCUMENT_ROOT"] . "/adframe/af_common.php");
                         $phone = $row[phone];
                         $resume_num = $row[resume_num];
                         // 입력 정보 확인
-                        $sql_chk = " select * from recruit_te where parent = '".$row[wr_id]."' and password = '".$password."' ";
+                        $sql_chk = " select * from recruit_te where parent = '".$row[wr_id]."' and password = '".$password_sql."' ";
                         $rs_chk = mysql_query($sql_chk);
                         if ( mysql_num_rows($rs_chk) == 0 ) {
                             echo "<script> alert('비밀번호가 다릅니다.'); history.back(); </script>";

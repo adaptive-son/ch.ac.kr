@@ -47,6 +47,12 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 			$keyword = urldecode($_GET['keyword']);
 			}
 
+			// [보안] 검색어를 SQL용 / HTML 출력용 / URL용으로 분리
+			$keyword = (string)$keyword;
+			$keyword_sql  = mysqli_real_escape_string($GLOBALS['conn'], $keyword);
+			$keyword_html = htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8');
+			$keyword_url  = rawurlencode($keyword);
+
 			if($type == ""){$type = "all";}
 			if($type == "all"){$type_name = "전체";}
 			else if($type == "board"){$type_name = "게시판";}
@@ -60,7 +66,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 
 			$board_id_[$num] = $row['board_id'];
 
-			$sql_search = "select * from $search_table where title like '%$keyword%' or content like '%$keyword%' order by idx desc";
+			$sql_search = "select * from $search_table where title like '%$keyword_sql%' or content like '%$keyword_sql%' order by idx desc";
 
 			$search_result = DBquery($sql_search);
 			$search_board_count = @mysql_num_rows($search_result);
@@ -70,7 +76,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 			/** 메뉴 **/
 			//$sql_search_contents = "select * from xboard_board_bistgall where TITLE like '%$keyword%' or CONTENTS like '%$keyword%' order by BOARD_NO desc";
 
-			$sql_search_contents = "select * from af_tree where TREE_ID='main' and (NAME like '%$keyword%' OR CONTENTS like '%$keyword%')";
+			$sql_search_contents = "select * from af_tree where TREE_ID='main' and (NAME like '%$keyword_sql%' OR CONTENTS like '%$keyword_sql%')";
 			$search_contents_result = DBquery($sql_search_contents);
 			$search_contents_count = @mysql_num_rows($search_contents_result);
 
@@ -113,17 +119,17 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 									<div class="tabmenu-wrapper ratio no-mobile-title">
 										<ul class="depth3">
 											<li <?php if($type=="all"){?>class="active"<?php } ?>>
-												<a href="/totalsearch/totalsearch.php?type=all&keyword=<?=$keyword?>" id="tabmenu1">
+												<a href="/totalsearch/totalsearch.php?type=all&keyword=<?=$keyword_url?>" id="tabmenu1">
 													전체
 												</a>
 											</li>
 											<li <?php if($type=="board"){?>class="active"<?php } ?>>
-												<a href="/totalsearch/totalsearch.php?type=board&keyword=<?=$keyword?>" id="tabmenu2">
+												<a href="/totalsearch/totalsearch.php?type=board&keyword=<?=$keyword_url?>" id="tabmenu2">
 													게시판
 												</a>
 											</li>
 											<li <?php if($type=="contents"){?>class="active"<?php } ?>>
-												<a href="/totalsearch/totalsearch.php?type=contents&keyword=<?=$keyword?>" id="tabmenu3">
+												<a href="/totalsearch/totalsearch.php?type=contents&keyword=<?=$keyword_url?>" id="tabmenu3">
 													메뉴
 												</a>
 											</li>
@@ -140,7 +146,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 											<label for="totalsearch">
 												<img src="../img02/icon/icon_search05.png" alt="" />
 											</label>
-											<input type="text" id="keyword" name="keyword" value="<?=$keyword?>" title="검색할 내용을 입력하세요." />
+											<input type="text" id="keyword" name="keyword" value="<?=$keyword_html?>" title="검색할 내용을 입력하세요." />
 											<button type="button">
 												검색
 											</button>
@@ -162,7 +168,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 									</h4>
 
 									<p class="word-result">
-										<strong class="word-keyword">‘<?=$keyword?>’</strong> 에 대한 <?=$type_name?> <strong class="word-total">총 <?=$$what_count?>건</strong> 입니다.
+										<strong class="word-keyword">‘<?=$keyword_html?>’</strong> 에 대한 <?=$type_name?> <strong class="word-total">총 <?=$$what_count?>건</strong> 입니다.
 									</p>
 								</div>
 								<? } else { ?>
@@ -172,7 +178,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 									</h4>
 
 									<p class="word-result">
-										<strong class="word-keyword">‘<?=$keyword?>’</strong> 에 대한 <?=$type_name?> 결과가 없습니다.
+										<strong class="word-keyword">‘<?=$keyword_html?>’</strong> 에 대한 <?=$type_name?> 결과가 없습니다.
 									</p>
 								</div>
 								<? } ?>
@@ -251,7 +257,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 												</span>
 											</strong>
 											<span class="substance">
-												<?=str_replace($keyword,"<strong style='color:red;'>".$keyword."</strong>",$list[$i]['content_'])?>
+												<?=str_replace($keyword_html,"<strong style='color:red;'>".$keyword_html."</strong>",$list[$i]['content_'])?>
 											</span>
 
 											<span class="category">
