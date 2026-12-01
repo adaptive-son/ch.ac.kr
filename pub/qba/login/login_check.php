@@ -1,6 +1,4 @@
 <?
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 
 define("__AF__", TRUE);
 include($_SERVER["DOCUMENT_ROOT"] . "/adframe/af_common.php");
