@@ -107,6 +107,15 @@ if ( $j == "" ) {
     }
 }
 
+// [보안] 수정(update) 요청은 대상 지원서의 비밀번호가 일치할 때만 허용 (타인 지원서 변조 방지)
+if ( $j == "u" ) {
+	$__chk = ($_POST["pass"] !== "") ? mysql_query("SELECT wr_id FROM recruit_research WHERE parent='".addslashes($wr_id)."' AND password='".addslashes($_POST["pass"])."'") : false;
+	if ( !$__chk || mysql_num_rows($__chk) == 0 ) {
+		if ( isset($dup_redirect_to_list) && $dup_redirect_to_list ) Error("이미 접수된 지원서가 있습니다. 기존 비밀번호로 수정해 주세요.");
+		Error("비밀번호가 올바르지 않습니다.");
+	}
+}
+
 $apply_count=mysql_num_rows(mysql_query("SELECT * FROM recruit_copy_research WHERE resume_num='$resume_num'"));
 
 if($apply_count < 10){
