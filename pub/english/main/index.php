@@ -100,7 +100,7 @@
 										</a>
 									</li>
 									<li>
-										<a href="http://bv.ch.ac.kr/vtour/tour.html" target="_blank" title="new Window">
+										<a href="/vtour/tour.html" target="_blank" title="new Window">
 											<img src="../img03/main/icon_menu0105.png" alt="" />
 											<strong>
 												VR Tour
