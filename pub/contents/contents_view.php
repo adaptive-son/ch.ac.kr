@@ -614,6 +614,32 @@ if($_GET['TREE_NO'] == "16183" | $_GET['TREE_NO'] == "16184"){
 			$("#facilities-btn11 .swiper-button-pause").show();
 			$("#facilities-btn11 .swiper-button-play").hide();
 		});
+		
+		/* facilities swiper28 글로벌뷰티과 */
+		var facilitiesSwiper28 = new Swiper('#facilities-slider28', {
+			loop : true, // 슬라이드 반복
+			autoplay: {
+				delay: 10000,
+				disableOnInteraction: false,
+			},
+			navigation: {
+				nextEl: '#facilities-btn28 .facilities-next',
+				prevEl: '#facilities-btn28 .facilities-prev',
+			},
+		});
+
+		$("#facilities-btn28 .swiper-button-pause").on('click', function(e){
+			facilitiesSwiper28.autoplay.stop();
+
+			$("#facilities-btn28 .swiper-button-pause").hide();
+			$("#facilities-btn28 .swiper-button-play").show();
+		});
+
+		$("#facilities-btn28 .swiper-button-play").on('click', function(e){
+			facilitiesSwiper28.autoplay.start();
+			$("#facilities-btn28 .swiper-button-pause").show();
+			$("#facilities-btn28 .swiper-button-play").hide();
+		});
 
 	
 	</script>
