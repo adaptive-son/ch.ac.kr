@@ -191,5 +191,5 @@
 						</a>
 					</li>
 				</ul>
-				
+				<?php if ($_REQUEST['site_id'] == "global2" && $_REQUEST['TREE_NO'] == "16615") { include(dirname(__FILE__)."/kakaoApi.php"); } ?>
 			</div>
