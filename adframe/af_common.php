@@ -27,7 +27,8 @@ ini_set("url_rewriter.tags","");							// 링크에 PHPSESSID가 따라다니는
 
 //cyhwang 2022-07-28 춘해대 소스취약점 패치
 //session_set_cookie_params(0,"/");					// 세션 쿠기가 적용되는 위치
-session_set_cookie_params(0, "/home/dev/data/session.cookie", SERVICE_DOMAIN);
+// 2번째 인자는 쿠키가 적용될 '경로'다. 서버 내부 경로를 넣으면 Set-Cookie로 노출되고 브라우저가 쿠키를 돌려보내지 않아 세션이 유지되지 않는다.
+session_set_cookie_params(0, "/", SERVICE_DOMAIN);
 
 
 // 세션 시작
