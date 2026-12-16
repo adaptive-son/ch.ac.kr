@@ -49,9 +49,11 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 
 			// [보안] 검색어를 SQL용 / HTML 출력용 / URL용으로 분리
 			$keyword = (string)$keyword;
-			$keyword_sql  = mysqli_real_escape_string($GLOBALS['conn'], $keyword);
+			$keyword_sql  = mysql_real_escape_string($keyword);
 			$keyword_html = htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8');
 			$keyword_url  = rawurlencode($keyword);
+			// [보안] 검색어가 비면 like '%%'로 게시판 전체를 읽어 메모리 초과로 죽으므로 쿼리를 건너뜀
+			$keyword_empty = (trim($keyword) === '');
 
 			if($type == ""){$type = "all";}
 			if($type == "all"){$type_name = "전체";}
@@ -66,10 +68,29 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 
 			$board_id_[$num] = $row['board_id'];
 
-			$sql_search = "select * from $search_table where title like '%$keyword_sql%' or content like '%$keyword_sql%' order by idx desc";
+			// [성능] 게시판 본문 전체를 select * 로 읽으면 '학교'·'대학'처럼 걸리는 글이 많은 검색어에서
+			//        PHP 메모리 한도를 넘어 응답이 중간에 끊긴다. 건수는 count(*)로, 목록은 현재 페이지 분량만 LIMIT로 읽는다.
+			// $p, $type 은 extract($_GET)으로 들어오는 사용자 값이므로 $p는 정수로 고정한 뒤 LIMIT에 쓴다.
+			$p = (int)$p;
+			if($p < 1) $p = 1;
+			if($p > 100000) $p = 100000;
+			$pagerow = 10;
+			$s = ($p - 1) * $pagerow;
+			// 전체 탭은 처음 10건만, 게시판 탭은 현재 페이지 분량
+			$board_offset = ($type == "all") ? 0 : $s;
+			$board_limit  = $pagerow;
+			$sql_where = "title like '%$keyword_sql%' or content like '%$keyword_sql%'";
 
-			$search_result = DBquery($sql_search);
-			$search_board_count = @mysql_num_rows($search_result);
+			$search_result = false;
+			$search_board_count = 0;
+			if(!$keyword_empty){
+				$row_cnt = mysql_fetch_array(DBquery("select count(*) from $search_table where $sql_where"));
+				$search_board_count = $row_cnt ? (int)$row_cnt[0] : 0;
+				if($search_board_count > 0){
+					$sql_search = "select * from $search_table where $sql_where order by idx desc limit $board_offset, $board_limit";
+					$search_result = DBquery($sql_search);
+				}
+			}
 
 			/** 게시판 끝 **/
 
@@ -77,18 +98,14 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 			//$sql_search_contents = "select * from xboard_board_bistgall where TITLE like '%$keyword%' or CONTENTS like '%$keyword%' order by BOARD_NO desc";
 
 			$sql_search_contents = "select * from af_tree where TREE_ID='main' and (NAME like '%$keyword_sql%' OR CONTENTS like '%$keyword_sql%')";
-			$search_contents_result = DBquery($sql_search_contents);
+			$search_contents_result = $keyword_empty ? false : DBquery($sql_search_contents);
 			$search_contents_count = @mysql_num_rows($search_contents_result);
 
 			/** 메뉴 끝 **/
 
 			$search_count = $search_board_count + $search_contents_count;
 
-			$p = $p;
-			if($p == '') $p = 1;
-			$pagerow = 10;
 
-			$s = ($p - 1) * $pagerow;
 			?>
 			<section>
 				<div class="container" id="container">
@@ -223,7 +240,7 @@ require_once (ADFRAME_ROOT_PATH."/lib/class_bbs.php");
 											$encode_str = "site_id=main&pagecnt=".$pagecnt."&idx=".$row_board['idx']."&Boardkey=".$row_board['code']."&DBTable=bbs_main";
 											$list_data=Encode64($encode_str); //각 레코드 정보
 
-											$list[] = array(
+											$list[$board_offset + $count_limit] = array(
 												'board_id_'	=> 'bbs_main',
 												'menu_'		=> $row_cat['TREE_NO'],
 												'depth' => $row_cat['DEPTH']+1,
