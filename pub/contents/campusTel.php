@@ -14,12 +14,15 @@ include_once(dirname(__FILE__) . "/../../adframe/af_common.php");
 	$sql = '';
 
 	//검색조건
-	$search = $_POST[search];
+	$search = (isset($_POST['search']) && !is_array($_POST['search'])) ? $_POST['search'] : '';
 	//검색어
-    $searchStr = $_POST[searchstring];
+    $searchStr = (isset($_POST['searchstring']) && !is_array($_POST['searchstring'])) ? $_POST['searchstring'] : '';
+    // 2026-12-17 취약점 조치(교육부 점검 XSS·SQL Injection): SQL에는 이스케이프한 값, 화면에는 HTML 변환한 값을 쓰고 type은 숫자로만 사용한다.
+    $searchStrSql = mysql_real_escape_string($searchStr);
+    $searchStrHtml = htmlspecialchars($searchStr, ENT_QUOTES, 'UTF-8');
     //카테고리(행정부서 or 학과)
-    $type = $_GET[type];
-    if($type == ''){
+    $type = isset($_GET['type']) ? (int)$_GET['type'] : 1;
+    if($type < 1){
         $type = 1;
     }
 
@@ -28,13 +31,13 @@ include_once(dirname(__FILE__) . "/../../adframe/af_common.php");
     //검색내용
     if($searchStr != ''){
         if( $search == "category2"){ //소속검색
-            $sql .= "AND t_category2 =".$searchStr;
+            $sql .= "AND t_category2 ='".$searchStrSql."'";
         } else if( $search == 'position' ){ //직위검색
-            $sql .= "AND t_position =".$searchStr;
+            $sql .= "AND t_position ='".$searchStrSql."'";
         } else if( $search == 'telnum' ){ //전화번호검색
-            $sql .= "AND t_telnum =".$searchStr;
+            $sql .= "AND t_telnum ='".$searchStrSql."'";
         } else { //통합검색
-            $sql .= "AND (t_category1 like '%".$searchStr."%') OR (t_category2 like '%".$searchStr."%') OR (t_position like '%".$searchStr."%') OR (t_descript like '%".$searchStr."%') OR (t_telnum like '%".$searchStr."%') OR (t_fax like '%".$searchStr."%')";
+            $sql .= "AND (t_category1 like '%".$searchStrSql."%') OR (t_category2 like '%".$searchStrSql."%') OR (t_position like '%".$searchStrSql."%') OR (t_descript like '%".$searchStrSql."%') OR (t_telnum like '%".$searchStrSql."%') OR (t_fax like '%".$searchStrSql."%')";
         }
     }
 
@@ -145,7 +148,7 @@ include_once(dirname(__FILE__) . "/../../adframe/af_common.php");
 													<option value="t_position" <? if($search=="t_position") echo "selected"; ?>>직위</option>
 													<option value="t_telnum" <? if($search=="t_telnum") echo "selected"; ?>>전화번호</option>
 												</select>
-												<input type="search" name="searchstring" id="searchstring" title="검색할 내용을 입력하세요" value="<?=$searchstring?>">
+												<input type="search" name="searchstring" id="searchstring" title="검색할 내용을 입력하세요" value="<?=$searchStrHtml?>">
 												<button type="submit">
 													<img src="../_common/img02/icon/icon_search03.png" alt="">
 													<span class="only-pc">

@@ -17,9 +17,9 @@
 	<link rel="stylesheet" href="/_common/css/main_contents_pc.css">
 	<link rel="stylesheet" href="/_common/css/main_common_pc.css">
 
-	<script src="/_common/js/jquery.min.js"></script>
+	<script src="/_common/js/jquery-3.7.1.min.js"></script>
 	<script src="/_common/js/jquery.easing.1.3.js"></script>
-	<script src="/_common/js/jquery-migrate-1.2.1.min.js"></script>
+	<script src="/_common/js/jquery-migrate-3.5.0.min.js"></script>
 	<script src="/_common/js/main_common.js"></script>
 
 	<title>
