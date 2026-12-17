@@ -59,7 +59,7 @@
 							$qry_BeginDay = $targetYear."-01-01";
 							$qry_EndDay = $targetYear."-12-31";
 
-							$targetYear_href = $PHP_SELF."?site_id=".TREE_ID."&TREE_NO=".$TREE_NO."&DEPTH=".$DEPTH;
+							$targetYear_href = $PHP_SELF."?site_id=".rawurlencode(TREE_ID)."&TREE_NO=".rawurlencode($TREE_NO)."&DEPTH=".rawurlencode($DEPTH);
 
 							//시작일자가 같더라도 종료일자가 이전이 먼저 노출됨
 							//학과 홈페이지 학과 일정은 대표 일정과 학과 일정이 같이 노출됨 -20.11.02 shlee

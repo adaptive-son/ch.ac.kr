@@ -32,6 +32,14 @@ ini_set("session.cookie_domain", ".ch.ac.kr");
 // extract($_SESSION);
 // extract($_SERVER);
 $PHP_SELF=$_SERVER[PHP_SELF];
+
+// 2026-12-17 취약점 조치(교육부 점검 결과, 치위생과 XSS): PHP_SELF 는 주소의 ".php" 뒤에 붙인 경로(PATH_INFO)까지
+// 그대로 담고 있어 폼 action·링크·onclick 에 출력되면 스크립트가 실행된다. (예: /board/board.php/"><script>...)
+// 실제 스크립트 경로(".php"까지)만 남기고, 경로에 쓰일 수 없는 따옴표·꺾쇠·역따옴표·역슬래시·공백/제어문자는 제거한다.
+// 정상 요청(PATH_INFO 없음)은 값이 바뀌지 않는다.
+$PHP_SELF = preg_replace('#^(.*?\.php)/.*$#si', '$1', (string)$_SERVER['PHP_SELF']);
+$PHP_SELF = preg_replace('#[<>"\'`\\\\\x00-\x20\x7f]#', '', $PHP_SELF);
+$_SERVER['PHP_SELF'] = $PHP_SELF;
 //$HTTP_POST_FILES = $_FILES;
 //$HTTP_REFERER=$_SERVER[HTTP_REFERER]; 
 //$REMOTE_ADDR=$_SERVER[REMOTE_ADDR];

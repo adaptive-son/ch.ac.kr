@@ -39,6 +39,14 @@ session_set_cookie_params(0, "/", SERVICE_DOMAIN);
 @extract($_POST);
 @extract($_SERVER);
 
+// 2026-12-17 취약점 조치(교육부 점검 결과, 치위생과 XSS): PHP_SELF 는 주소의 ".php" 뒤에 붙인 경로(PATH_INFO)까지
+// 그대로 담고 있어 폼 action·링크·onclick 에 출력되면 스크립트가 실행된다. (예: /board/board.php/"><script>...)
+// 실제 스크립트 경로(".php"까지)만 남기고, 경로에 쓰일 수 없는 따옴표·꺾쇠·역따옴표·역슬래시·공백/제어문자는 제거한다.
+// 정상 요청(PATH_INFO 없음)은 값이 바뀌지 않는다.
+$PHP_SELF = preg_replace('#^(.*?\.php)/.*$#si', '$1', (string)$_SERVER['PHP_SELF']);
+$PHP_SELF = preg_replace('#[<>"\'`\\\\\x00-\x20\x7f]#', '', $PHP_SELF);
+$_SERVER['PHP_SELF'] = $PHP_SELF;
+
 // 2026-08-19 취약점 조치: site_id/TREE_ID는 코드 전반에서
 // include("../".$TREE_ID."/include/header.php") 형태로 파일 경로에 그대로 쓰인다.
 // 값 검증이 없으면 "../" 등 경로 순회나 "http://"를 이용한 원격 파일 포함(RFI)이
@@ -59,6 +67,23 @@ foreach ( array('site_id', 'TREE_ID') as $_afSiteIdKey ) {
 }
 if ( isset($site_id) && !_af_valid_site_id($site_id) ) $site_id = "";
 if ( isset($TREE_ID) && !_af_valid_site_id($TREE_ID) ) $TREE_ID = "";
+
+// 2026-12-17 취약점 조치: TREE_NO(메뉴 번호)·DEPTH(메뉴 깊이)·CHILD(하위 메뉴 번호)는 SQL 조건(... WHERE TREE_NO = '".$TREE_NO."')과
+// 링크·폼 출력(echo $TREE_NO)에 그대로 쓰인다. 실제 메뉴 값은 전부 숫자(24개 사이트 메뉴 링크 5,302건 확인)이므로
+// 숫자가 아닌 값은 비워서 스크립트·SQL 문자열이 들어가지 못하게 한다. 비면 각 페이지가 "페이지를 찾을 수 없습니다"(CHILD는 첫 탭)로 처리한다.
+if ( !function_exists('_af_valid_digits') ) {
+	function _af_valid_digits($v) {
+		return is_scalar($v) && preg_match('/^[0-9]+$/D', (string)$v) === 1;
+	}
+}
+foreach ( array('TREE_NO', 'DEPTH', 'CHILD') as $_afNumKey ) {
+	if ( isset($_GET[$_afNumKey]) && !_af_valid_digits($_GET[$_afNumKey]) ) $_GET[$_afNumKey] = "";
+	if ( isset($_POST[$_afNumKey]) && !_af_valid_digits($_POST[$_afNumKey]) ) $_POST[$_afNumKey] = "";
+	if ( isset($_REQUEST[$_afNumKey]) && !_af_valid_digits($_REQUEST[$_afNumKey]) ) $_REQUEST[$_afNumKey] = "";
+}
+if ( isset($TREE_NO) && !_af_valid_digits($TREE_NO) ) $TREE_NO = "";
+if ( isset($DEPTH) && !_af_valid_digits($DEPTH) ) $DEPTH = "";
+if ( isset($CHILD) && !_af_valid_digits($CHILD) ) $CHILD = "";
 
 // Pear 라이브러리 디렉토리 설정
 ini_set("include_path", ADFRAME_ROOT_PATH."/lib/Pear");
