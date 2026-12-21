@@ -497,7 +497,7 @@ class Sub_BBSStart {
         }
         // 게시판 - 글 작성
         elseif($bbs=="compose") {
-            $dataArr=Decode64($data);
+            $dataArr=Decode64($data); if(isset($dataArr['idx'])) $dataArr['idx'] = (int)$dataArr['idx']; // [security] idx numeric only (SQL injection)
 			
 			
             $_BBS_WRITE_CONN = $_SESSION["_BBS_WRITE_CONN"] = $BoardKey;
@@ -585,7 +585,7 @@ class Sub_BBSStart {
                 go_back("내용보기 권한이 없습니다.");
                 exit;
             }
-            $dataArr = Decode64($data);
+            $dataArr = Decode64($data); if(isset($dataArr['idx'])) $dataArr['idx'] = (int)$dataArr['idx']; // [security] idx numeric only (SQL injection)
 			if($_SERVER['REMOTE_ADDR']=="112.217.216.250"){
 			//print_R($dataArr);
 			}
@@ -830,7 +830,7 @@ class Sub_BBSStart {
         // 게시판 - 수정
         elseif($bbs=="repair") {
 
-            $dataArr=Decode64($data);
+            $dataArr=Decode64($data); if(isset($dataArr['idx'])) $dataArr['idx'] = (int)$dataArr['idx']; // [security] idx numeric only (SQL injection)
 
 //	        @session_unregister("_BBS_DELETE_CONN") or die("session_unregister err");
 //	        @session_register("_BBS_WRITE_CONN") or die("session_register err");
