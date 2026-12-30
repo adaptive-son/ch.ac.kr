@@ -123,7 +123,7 @@
 								</a>
 							</li>
 							<li>
-								<a href="/file/2024_choonhae_college.pdf" target="_blank" title="새창 열림">
+								<a href="/file/2026_choonhae_college.pdf" target="_blank" title="새창 열림">
 									대학자체평가
 								</a>
 							</li>
