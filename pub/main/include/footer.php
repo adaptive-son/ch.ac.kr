@@ -4,7 +4,7 @@
 					<div class="footer-select-wrapper">
 						<dl>
 							<dt>
-								<button type="button" id="selected01" title="">
+								<button type="button" id="selected01">
 									학과홈페이지
 									<span class="arrow"></span>
 								</button>
@@ -31,9 +31,6 @@
 												<a href="https://eh.ch.ac.kr" target="_blank" title="새창열림_응급구조과">응급구조과</a>
 											</li>
 											<li>
-												<a href="https://op.ch.ac.kr" target="_blank" title="새창열림_안경광학과">안경광학과</a>
-											</li>
-											<li>
 												<a href="https://radi.ch.ac.kr" target="_blank" title="새창열림_방사선과">방사선과</a>
 											</li>
 											<li>
@@ -54,17 +51,29 @@
 												<a href="https://hadm.ch.ac.kr" target="_blank" title="새창열림_보건행정과">보건행정과</a>
 											</li>
 											<li>
-												<a href="https://welf.ch.ac.kr" target="_blank" title="새창열림_사회복지과">사회복지과</a>
-											</li>
-											<li>
 												<a href="https://yoga.ch.ac.kr" target="_blank" title="새창열림_요가과">요가과</a>
 											</li>
 											<li>
-												<a href="https://flab.ch.ac.kr" target="_blank" title="새창열림_산림조경비즈니스과">산림조경비즈니스과</a>
+												<a href="https://op.ch.ac.kr" target="_blank" title="새창열림_안경광학과">안경광학과</a>
 											</li>
 											<li>
-												<a href="https://wellness.ch.ac.kr" target="_blank" title="새창열림_웰니스문화관광과">웰니스문화관광과</a>
+												<a href="https://welf.ch.ac.kr" target="_blank" title="새창열림_사회복지케어과">사회복지케어과</a>
 											</li>
+                                            <li>
+                                                <a href="https://flab.ch.ac.kr" target="_blank" title="새창열림_산림조경비즈니스과">산림조경비즈니스과</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://wellness.ch.ac.kr" target="_blank" title="새창열림_웰니스문화관광과">웰니스문화관광과</a>
+                                            </li>
+											<li>
+                                                <a href="https://lifelong.ch.ac.kr" target="_blank" title="새창열림_평생교육상담과">평생교육상담과</a>
+                                            </li>
+											<li>
+                                                <a href="https://glocare.ch.ac.kr/main/index.php" target="_blank" title="새창열림_글로벌케어과">글로벌케어과</a>
+                                            </li>
+											<li>
+                                                <a href="https://g-beauty.ch.ac.kr" target="_blank" title="새창열림_글로벌뷰티과">글로벌뷰티과</a>
+                                            </li>
 										</ul>
 									</li>
 								</ul>
@@ -79,11 +88,11 @@
 							</dt>
 							<dd class="selected-list02">
 								<ul>
-									<li><a href="https://lms.ch.ac.kr" target="_blank" title="새창열림_e클래스">e클래스</a></li>
+									<li><a href="https://eclass.ch.ac.kr" target="_blank" title="새창열림_e클래스">e클래스</a></li>
 									<li><a href="https://lib.ch.ac.kr/" target="_blank" title="새창열림_도서관">도서관</a></li>
 									<li><a href="https://edu.ch.ac.kr/" target="_blank" title="새창열림_평생교육원">평생교육원</a></li>
-									<li><a href="https://chslc.ch.ac.kr" target="_blank" title="새창열림_언어치료센터">언어치료센터</a></li>
-									<li><a href="https://linc.ch.ac.kr/main/Page/Default.aspx" target="_blank" title="새창열림_LINC 3.0 사업단">LINC 3.0 사업단</a></li>
+									<!--<li><a href="https://chslc.ch.ac.kr" target="_blank" title="새창열림_언어치료센터">언어치료센터</a></li>-->
+									<li><a href="https://anchor.ch.ac.kr/" target="_blank" title="새창열림_앵커 사업단">앵커 사업단</a></li>
 								</ul>
 							</dd>
 						</dl>
@@ -92,32 +101,32 @@
 					<div class="footer-left-wrapper">
 						<ul>
 							<li>
-								<a href="https://ch.ac.kr/07_etc/privacy2018.html" target="_blank" title="새창열림" class="word-privacy">
+								<a href="/contents/contents_view.php?site_id=main&TREE_NO=16214&DEPTH=2" class="word-privacy">
 									개인정보처리방침
 								</a>
 							</li>
 							<li>
-								<a href="/pub/contents/contents_view.php?site_id=main&TREE_NO=16221&DEPTH=2">
-									영상정보처리기기 운영관리 방침
+								<a href="/contents/contents_view.php?site_id=main&TREE_NO=16221&DEPTH=2">
+									고정형 영상정보처리기기 운영관리 방침
 								</a>
 							</li>
 							<li>
-								<a href="https://ch.ac.kr/information/sub/sub01_01.php" target="_blank" title="새창열림">
+								<a href="https://ch.ac.kr/information/sub/sub01_01.php" target="_blank" title="새창 열림">
 									정보공개
 								</a>
 							</li>
 							<li>
-								<a href="/pub/contents/contents_view.php?site_id=main&TREE_NO=16223&DEPTH=2">
+								<a href="/contents/contents_view.php?site_id=main&TREE_NO=16223&DEPTH=2">
 									이메일무단수집거부
 								</a>
 							</li>
 							<li>
-								<a href="https://ch.ac.kr/file/choonhae_college.pdf" target="_blank" title="새창열림">
+								<a href="/file/2026_choonhae_college.pdf" target="_blank" title="새창 열림">
 									대학자체평가
 								</a>
 							</li>
 							<li>
-								<a href="https://www.academyinfo.go.kr/pubinfo/pubinfo1600/doInit.do?schlId=0000545" target="_blank" title="새창열림">
+								<a href="https://www.academyinfo.go.kr/pubinfo/pubinfo1600/doInit.do?schlId=0000545" target="_blank" title="새창 열림">
 									대학정보공시
 								</a>
 							</li>
@@ -135,10 +144,10 @@
 
 						<div class="footer-information">
 							<address>
-								(44965) 울산광역시 울주군 웅촌면 대학길 9 춘해보건대학교 TEL : (052)270-0401~6, 0132~5 FAX : (052) 225-9889
+								(44965) 울산광역시 울주군 웅촌면 대학길 9 춘해보건대학교 TEL : (052) 270-0100 FAX : (052) 225-9889
 							</address>
 							<p class="copyright">
-								Copyright(c)2020 Choonhae College of Health Sciences All Reights Reserved.
+								Copyright (c) 2021 Choonhae Health Sciences University All Rights Reserved.
 							</p>
 						</div>
 					</div>
@@ -146,8 +155,11 @@
 
 
 					<a href="#none" class="btn-footer-top-go">
-						<img src="../img/common/icon_arrow_up04.png" alt="상단으로 이동">
+						<img src="/_common/img02/common/icon_arrow_up04.png" alt="상단으로 이동">
 					</a>
+					<!--<a href="https://www.wa.or.kr/board/list.asp?BoardID=0006" title="새창 열림" target="_blank" class="mark-wa">
+						<img src="/_common/img02/common/mark_wa01.png" alt="(사)한국장애인단체총연합회􀀁 한국웹접근성인증평가원􀀁 웹􀀁 접근성 우수사이트􀀁 인증마크(WA인증마크)" />
+					</a>-->
 				</div>
 
 				<!-- 상단으로 이동 -->
@@ -155,7 +167,7 @@
 					TOP
 				</a>
 
-				<a href="javascript:history.back(-1)" class="btn-mobile-back">
+				<a href="javascript:history.back(-1)" class="btn-mobile-back" title="뒤로 이동">
 					BACK
 				</a>
 				<!-- //상단으로 이동 -->
