@@ -158,7 +158,7 @@
 						<img src="/_common/img02/common/icon_arrow_up04.png" alt="상단으로 이동">
 					</a>
 					<!--<a href="https://www.wa.or.kr/board/list.asp?BoardID=0006" title="새창 열림" target="_blank" class="mark-wa">
-						<img src="/_common/img02/common/mark_wa01.png" alt="(사)한국장애인단체총연합회􀀁 한국웹접근성인증평가원􀀁 웹􀀁 접근성 우수사이트􀀁 인증마크(WA인증마크)" />
+						<img src="/_common/img02/common/mark_wa01.png" alt="(사)한국장애인단체총연합회 한국웹접근성인증평가원 웹 접근성 우수사이트 인증마크(WA인증마크)" />
 					</a>-->
 				</div>
 
